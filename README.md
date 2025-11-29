@@ -4,20 +4,23 @@
 
 1. 编译方法：
 在文件根目录下：make all
+
 编译完成后在根目录下会产生 /out文件
 
-2. 使用：
+3. 使用：
  把编译好的文件复制到 optee目录下的一个临时文件夹：XX_out
 
-3. 启动 QEMU
+4. 启动 QEMU
 cd ~/optee/build
+
 make -f qemu_v8.mk run-only QEMU_VIRTFS_ENABLE=y QEMU_VIRTFS_HOST_DIR=$(dirname $(pwd))
 
-4. 在 QEMU (Guest) 中挂载并安装
+6. 在 QEMU (Guest) 中挂载并安装
 mkdir -p /mnt/host
+
 mount -t 9p -o trans=virtio host /mnt/host
 
-5. 运行你的算法！
+8. 运行你的算法！
 
 /mnt/host/my_test_out/basicAlgUse
 或者按照README 文档测试具体算法：
